@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工间健身操 · 跟着小橘动起来</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 背景装饰 -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="float-star s1">✦</div>
+    <div class="float-star s2">✧</div>
+    <div class="float-star s3">✦</div>
+    <div class="float-star s4">✧</div>
+    <div class="float-cloud c1">☁</div>
+    <div class="float-cloud c2">☁</div>
+  </div>
+
+  <main class="app" id="app">
+
+    <!-- 顶栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>工间健身操</h1>
+          <p>WORK BREAK WORKOUT</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="musicBtn" title="音乐开关">🎵</button>
+    </header>
+
+    <!-- 卡通舞台 -->
+    <section class="stage" id="stage" data-move="idle">
+      <div class="stage-ring"></div>
+      <div class="speech-bubble" id="bubble">加油！</div>
+
+      <!-- 卡通教练「小橘」 -->
+      <svg class="char-svg" viewBox="0 0 220 260" aria-label="卡通健身教练">
+        <ellipse class="shadow" cx="110" cy="246" rx="52" ry="9"/>
+        <g class="figure">
+          <!-- 腿 -->
+          <g class="leg leg-l">
+            <rect x="88" y="166" width="17" height="50" rx="8.5" class="pants"/>
+            <rect x="83" y="208" width="26" height="13" rx="6.5" class="shoe"/>
+          </g>
+          <g class="leg leg-r">
+            <rect x="115" y="166" width="17" height="50" rx="8.5" class="pants"/>
+            <rect x="111" y="208" width="26" height="13" rx="6.5" class="shoe"/>
+          </g>
+          <!-- 上半身 -->
+          <g class="upper">
+            <!-- 手臂（在身体后面） -->
+            <g class="arm arm-l">
+              <rect x="60" y="106" width="16" height="46" rx="8" class="skin"/>
+              <rect x="60" y="140" width="16" height="9" rx="4.5" class="band"/>
+              <circle cx="68" cy="156" r="9" class="skin"/>
+            </g>
+            <g class="arm arm-r">
+              <rect x="144" y="106" width="16" height="46" rx="8" class="skin"/>
+              <rect x="144" y="140" width="16" height="9" rx="4.5" class="band"/>
+              <circle cx="152" cy="156" r="9" class="skin"/>
+            </g>
+            <!-- 身体 -->
+            <g class="torso">
+              <rect x="72" y="98" width="76" height="80" rx="26" class="shirt"/>
+              <path d="M92 104 Q110 118 128 104" class="collar"/>
+              <path class="star" d="M110 128 l4.2 8.6 9.5 1.4 -6.9 6.7 1.6 9.4 -8.4 -4.4 -8.4 4.4 1.6 -9.4 -6.9 -6.7 9.5 -1.4 z"/>
+            </g>
+            <!-- 头 -->
+            <g class="head">
+              <circle cx="110" cy="62" r="36" class="skin"/>
+              <rect x="76" y="38" width="68" height="14" rx="7" class="band"/>
+              <circle cx="143" cy="45" r="5" class="band-knot"/>
+              <circle cx="97" cy="62" r="4.2" class="eye"/>
+              <circle cx="123" cy="62" r="4.2" class="eye"/>
+              <circle cx="98.4" cy="60.6" r="1.4" class="eye-hl"/>
+              <circle cx="124.4" cy="60.6" r="1.4" class="eye-hl"/>
+              <ellipse cx="88" cy="72" rx="5.5" ry="3.6" class="blush"/>
+              <ellipse cx="132" cy="72" rx="5.5" ry="3.6" class="blush"/>
+              <path d="M100 74 Q110 83 120 74" class="mouth"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <div class="stage-floor"></div>
+    </section>
+
+    <!-- 信息区 -->
+    <section class="hud">
+      <div class="move-row">
+        <div class="move-text">
+          <div class="move-count" id="moveCount">准备活动</div>
+          <div class="move-name" id="moveName">跟着小橘动起来</div>
+          <div class="move-desc" id="moveDesc">点击开始按钮，做一次元气工间操吧～</div>
+        </div>
+        <div class="timer-ring">
+          <svg viewBox="0 0 72 72">
+            <circle class="ring-bg" cx="36" cy="36" r="31"/>
+            <circle class="ring-fg" id="ringFg" cx="36" cy="36" r="31"/>
+          </svg>
+          <div class="timer-num" id="timerNum">--</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </section>
+
+    <!-- 控制区 -->
+    <section class="controls">
+      <button class="btn btn-ghost" id="restartBtn" title="重新开始">↺</button>
+      <button class="btn btn-primary" id="pauseBtn">⏸ 暂停</button>
+      <button class="btn btn-ghost" id="skipBtn" title="跳过本节">⏭</button>
+    </section>
+  </main>
+
+  <!-- 开始界面 -->
+  <div class="overlay show" id="startScreen">
+    <div class="panel">
+      <div class="panel-emoji">🏃‍♂️💨</div>
+      <h2>工间健身操</h2>
+      <p class="panel-sub">卡通教练「小橘」带你做 9 节工间操<br>全程约 4 分钟 · 缓解久坐疲劳</p>
+      <ul class="tips">
+        <li>🪑 离开椅子，站到屏幕前</li>
+        <li>🔊 打开音量，跟着音乐节拍</li>
+        <li>🧍 模仿小橘的动作即可</li>
+      </ul>
+      <button class="btn btn-big" id="startBtn">开始运动 ▶</button>
+    </div>
+  </div>
+
+  <!-- 节间倒计时 -->
+  <div class="overlay countdown-overlay" id="countdownOverlay">
+    <div class="cd-next" id="cdNext">下一节 · 热身摇摆</div>
+    <div class="cd-num" id="cdNum">3</div>
+  </div>
+
+  <!-- 完成界面 -->
+  <div class="overlay" id="completeScreen">
+    <div class="panel">
+      <div class="panel-emoji">🎉</div>
+      <h2>完成啦！</h2>
+      <p class="panel-sub" id="completePraise">你坚持完成了整套工间操，太棒了！</p>
+      <div class="stats">
+        <div class="stat"><b id="statMoves">9</b><span>完成节数</span></div>
+        <div class="stat"><b id="statTime">4:00</b><span>运动时长</span></div>
+        <div class="stat"><b id="statKcal">25</b><span>千卡消耗</span></div>
+      </div>
+      <button class="btn btn-big" id="againBtn">再来一次 ↺</button>
+      <button class="btn btn-text" id="closeBtn">休息一下</button>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>

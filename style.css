@@ -1,0 +1,447 @@
+/* ============ 基础 ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --coral: #ff8c42;
+  --coral-dark: #f1732a;
+  --teal: #4ecdc4;
+  --yellow: #ffd93d;
+  --red: #ff6b6b;
+  --blue: #5b8def;
+  --ink: #2d3142;
+  --ink-soft: #7a7f94;
+  --card: rgba(255, 255, 255, 0.82);
+  --shadow: 0 20px 60px rgba(255, 140, 66, 0.18), 0 4px 16px rgba(45, 49, 66, 0.08);
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: "ZCOOL KuaiLe", "Baloo 2", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(160deg, #fff3e0 0%, #ffe8ec 45%, #e0f4f1 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* ============ 背景装饰 ============ */
+.bg-decor { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.5; animation: blobFloat 14s ease-in-out infinite; }
+.blob-1 { width: 340px; height: 340px; background: #ffd9a8; top: -80px; left: -80px; }
+.blob-2 { width: 300px; height: 300px; background: #b8ece7; bottom: -60px; right: -60px; animation-delay: -5s; }
+.blob-3 { width: 220px; height: 220px; background: #ffc9d1; top: 55%; left: 8%; animation-delay: -9s; }
+
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -30px) scale(1.12); }
+}
+
+.float-star { position: absolute; color: #ffb84d; font-size: 26px; opacity: 0.7; animation: starTwinkle 3.5s ease-in-out infinite; }
+.s1 { top: 12%; left: 14%; }
+.s2 { top: 22%; right: 16%; animation-delay: -1s; color: #4ecdc4; }
+.s3 { bottom: 20%; left: 20%; animation-delay: -2s; color: #ff8fa8; }
+.s4 { bottom: 30%; right: 12%; animation-delay: -2.6s; }
+
+@keyframes starTwinkle {
+  0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.4; }
+  50% { transform: scale(1.25) rotate(20deg); opacity: 0.9; }
+}
+
+.float-cloud { position: absolute; color: #fff; font-size: 64px; opacity: 0.85; animation: cloudDrift 22s linear infinite; text-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.c1 { top: 8%; animation-duration: 26s; }
+.c2 { top: 64%; animation-duration: 34s; animation-delay: -14s; font-size: 46px; }
+
+@keyframes cloudDrift {
+  from { transform: translateX(-120px); }
+  to { transform: translateX(calc(100vw + 120px)); }
+}
+
+/* ============ 主卡片 ============ */
+.app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  background: var(--card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow);
+  padding: 22px 24px 26px;
+}
+
+/* ============ 顶栏 ============ */
+.topbar { display: flex; align-items: center; justify-content: space-between; }
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--coral), var(--yellow));
+  box-shadow: 0 0 0 5px rgba(255, 140, 66, 0.18);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+.brand h1 { font-size: 22px; letter-spacing: 2px; }
+.brand p { font-size: 10px; letter-spacing: 3px; color: var(--ink-soft); font-family: "Baloo 2", sans-serif; font-weight: 700; }
+
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 16px; border: none; cursor: pointer;
+  background: #fff; font-size: 20px; box-shadow: 0 4px 12px rgba(45,49,66,0.1);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.icon-btn:hover { transform: translateY(-2px) rotate(-6deg); box-shadow: 0 8px 18px rgba(45,49,66,0.14); }
+.icon-btn.off { filter: grayscale(1); opacity: 0.55; }
+
+/* ============ 舞台 ============ */
+.stage {
+  position: relative;
+  height: 300px;
+  margin-top: 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.stage-ring {
+  position: absolute;
+  bottom: 6px; left: 50%;
+  width: 240px; height: 240px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(78,205,196,0.16) 0%, rgba(78,205,196,0.05) 60%, transparent 70%);
+  border: 3px dashed rgba(78, 205, 196, 0.35);
+  animation: ringSpin 24s linear infinite;
+}
+@keyframes ringSpin { to { transform: translateX(-50%) rotate(360deg); } }
+
+.stage-floor {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 78%; height: 14px; border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255,140,66,0.22), transparent);
+}
+
+.char-svg { width: 218px; height: 258px; position: relative; z-index: 2; overflow: visible; }
+
+/* 角色配色 */
+.skin  { fill: #ffcf9e; }
+.shirt { fill: var(--coral); }
+.pants { fill: var(--blue); }
+.shoe  { fill: var(--red); }
+.band  { fill: var(--teal); }
+.band-knot { fill: #3ab5ac; }
+.collar { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; }
+.star  { fill: #fff; opacity: 0.92; }
+.eye   { fill: #2d3142; }
+.eye-hl{ fill: #fff; }
+.blush { fill: #ff9e9e; opacity: 0.85; }
+.mouth { fill: none; stroke: #c96f2e; stroke-width: 3.4; stroke-linecap: round; }
+.shadow{ fill: rgba(45,49,66,0.14); }
+
+/* 变换基准 */
+.figure, .upper, .head, .arm, .leg, .torso { transform-box: fill-box; }
+.figure { transform-origin: 50% 100%; }
+.upper  { transform-origin: 50% 100%; }
+.head   { transform-origin: 50% 88%; }
+.arm    { transform-origin: 50% 9%; }
+.leg    { transform-origin: 50% 6%; }
+
+/* 暂停时冻结所有动画 */
+.stage.paused .figure, .stage.paused .upper, .stage.paused .head,
+.stage.paused .arm, .stage.paused .leg, .stage.paused .shadow {
+  animation-play-state: paused !important;
+}
+
+/* ---------- 待机 ---------- */
+.stage[data-move="idle"] .figure { animation: idleBounce 2.2s ease-in-out infinite; }
+.stage[data-move="idle"] .arm-r { animation: idleWave 1.4s ease-in-out infinite; }
+.stage[data-move="idle"] .head { animation: idleHead 2.2s ease-in-out infinite; }
+@keyframes idleBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes idleWave { 0%,100% { transform: rotate(0deg); } 30% { transform: rotate(-135deg); } 55% { transform: rotate(-110deg); } 75% { transform: rotate(-135deg); } }
+@keyframes idleHead { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(5deg); } }
+
+/* ---------- 1 热身摇摆 ---------- */
+.stage[data-move="sway"] .figure { animation: swayBody 1.15s ease-in-out infinite; }
+.stage[data-move="sway"] .arm-l { animation: swayArmL 1.15s ease-in-out infinite; }
+.stage[data-move="sway"] .arm-r { animation: swayArmR 1.15s ease-in-out infinite; }
+.stage[data-move="sway"] .head { animation: swayHead 1.15s ease-in-out infinite; }
+@keyframes swayBody { 0%,100% { transform: rotate(-7deg) translateY(0); } 50% { transform: rotate(7deg) translateY(-4px); } }
+@keyframes swayArmL { 0%,100% { transform: rotate(28deg); } 50% { transform: rotate(-14deg); } }
+@keyframes swayArmR { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(-28deg); } }
+@keyframes swayHead { 0%,100% { transform: rotate(6deg); } 50% { transform: rotate(-6deg); } }
+
+/* ---------- 2 颈部伸展 ---------- */
+.stage[data-move="neck"] .head { animation: neckTilt 2.4s ease-in-out infinite; }
+.stage[data-move="neck"] .arm-l { animation: neckArmL 2.4s ease-in-out infinite; }
+.stage[data-move="neck"] .arm-r { animation: neckArmR 2.4s ease-in-out infinite; }
+@keyframes neckTilt { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(17deg); } 75% { transform: rotate(-17deg); } }
+@keyframes neckArmL { 0%,100% { transform: rotate(6deg); } 50% { transform: rotate(-6deg); } }
+@keyframes neckArmR { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+/* ---------- 3 肩部环绕 ---------- */
+.stage[data-move="shoulder"] .arm-l { animation: windmill 1.6s linear infinite; }
+.stage[data-move="shoulder"] .arm-r { animation: windmill 1.6s linear infinite; animation-delay: -0.8s; }
+.stage[data-move="shoulder"] .figure { animation: shoulderBounce 0.8s ease-in-out infinite; }
+@keyframes windmill { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes shoulderBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* ---------- 4 扩胸运动 ---------- */
+.stage[data-move="chest"] .arm-l { animation: chestOpenL 1s ease-in-out infinite; }
+.stage[data-move="chest"] .arm-r { animation: chestOpenR 1s ease-in-out infinite; }
+.stage[data-move="chest"] .upper { animation: chestLean 1s ease-in-out infinite; }
+.stage[data-move="chest"] .head { animation: chestHead 1s ease-in-out infinite; }
+@keyframes chestOpenL { 0%,100% { transform: rotate(35deg); } 45% { transform: rotate(95deg); } 60% { transform: rotate(95deg); } }
+@keyframes chestOpenR { 0%,100% { transform: rotate(-35deg); } 45% { transform: rotate(-95deg); } 60% { transform: rotate(-95deg); } }
+@keyframes chestLean { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-3deg); } }
+@keyframes chestHead { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
+
+/* ---------- 5 转体运动 ---------- */
+.stage[data-move="twist"] .upper { animation: twistBody 1.1s ease-in-out infinite; }
+.stage[data-move="twist"] .arm-l { animation: twistArmL 1.1s ease-in-out infinite; }
+.stage[data-move="twist"] .arm-r { animation: twistArmR 1.1s ease-in-out infinite; }
+.stage[data-move="twist"] .head { animation: twistHead 1.1s ease-in-out infinite; }
+@keyframes twistBody { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes twistArmL { 0%,100% { transform: rotate(45deg); } 50% { transform: rotate(-20deg); } }
+@keyframes twistArmR { 0%,100% { transform: rotate(20deg); } 50% { transform: rotate(-45deg); } }
+@keyframes twistHead { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+
+/* ---------- 6 手臂上举 ---------- */
+.stage[data-move="arms-up"] .arm-l { animation: raiseL 1.05s ease-in-out infinite; }
+.stage[data-move="arms-up"] .arm-r { animation: raiseR 1.05s ease-in-out infinite; }
+.stage[data-move="arms-up"] .figure { animation: raiseHop 1.05s ease-in-out infinite; }
+.stage[data-move="arms-up"] .head { animation: raiseHead 1.05s ease-in-out infinite; }
+@keyframes raiseL { 0%,100% { transform: rotate(8deg); } 45%,60% { transform: rotate(168deg); } }
+@keyframes raiseR { 0%,100% { transform: rotate(-8deg); } 45%,60% { transform: rotate(-168deg); } }
+@keyframes raiseHop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes raiseHead { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg); } }
+
+/* ---------- 7 原地踏步 ---------- */
+.stage[data-move="march"] .leg-l { animation: marchLegL 0.6s ease-in-out infinite; }
+.stage[data-move="march"] .leg-r { animation: marchLegR 0.6s ease-in-out infinite; }
+.stage[data-move="march"] .arm-l { animation: marchArmL 0.6s ease-in-out infinite; }
+.stage[data-move="march"] .arm-r { animation: marchArmR 0.6s ease-in-out infinite; }
+.stage[data-move="march"] .figure { animation: marchBounce 0.3s ease-in-out infinite; }
+@keyframes marchLegL { 0%,100% { transform: rotate(-26deg); } 50% { transform: rotate(14deg); } }
+@keyframes marchLegR { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(-26deg); } }
+@keyframes marchArmL { 0%,100% { transform: rotate(30deg); } 50% { transform: rotate(-24deg); } }
+@keyframes marchArmR { 0%,100% { transform: rotate(-24deg); } 50% { transform: rotate(30deg); } }
+@keyframes marchBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+/* ---------- 8 活力深蹲 ---------- */
+.stage[data-move="squat"] .figure { animation: squatBody 1.5s ease-in-out infinite; }
+.stage[data-move="squat"] .leg { animation: squatLegs 1.5s ease-in-out infinite; transform-origin: 50% 100%; }
+.stage[data-move="squat"] .arm-l { animation: squatArmL 1.5s ease-in-out infinite; }
+.stage[data-move="squat"] .arm-r { animation: squatArmR 1.5s ease-in-out infinite; }
+.stage[data-move="squat"] .shadow { animation: squatShadow 1.5s ease-in-out infinite; transform-origin: 50% 50%; }
+@keyframes squatBody { 0%,100% { transform: translateY(0); } 45%,60% { transform: translateY(26px); } }
+@keyframes squatLegs { 0%,100% { transform: scaleY(1); } 45%,60% { transform: scaleY(0.62); } }
+@keyframes squatArmL { 0%,100% { transform: rotate(10deg); } 45%,60% { transform: rotate(72deg); } }
+@keyframes squatArmR { 0%,100% { transform: rotate(-10deg); } 45%,60% { transform: rotate(-72deg); } }
+@keyframes squatShadow { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(1.12); } }
+
+/* ---------- 9 放松呼吸 ---------- */
+.stage[data-move="breathe"] .arm-l { animation: breatheL 3.2s ease-in-out infinite; }
+.stage[data-move="breathe"] .arm-r { animation: breatheR 3.2s ease-in-out infinite; }
+.stage[data-move="breathe"] .figure { animation: breatheBody 3.2s ease-in-out infinite; }
+.stage[data-move="breathe"] .head { animation: breatheHead 3.2s ease-in-out infinite; }
+@keyframes breatheL { 0%,100% { transform: rotate(6deg); } 50% { transform: rotate(150deg); } }
+@keyframes breatheR { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(-150deg); } }
+@keyframes breatheBody { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035) translateY(-3px); } }
+@keyframes breatheHead { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+
+/* ---------- 气泡 ---------- */
+.speech-bubble {
+  position: absolute;
+  top: 18px; right: 8px;
+  z-index: 3;
+  background: #fff;
+  color: var(--coral-dark);
+  font-size: 16px;
+  padding: 8px 16px;
+  border-radius: 18px 18px 18px 4px;
+  box-shadow: 0 6px 16px rgba(45,49,66,0.12);
+  opacity: 0;
+  transform: scale(0.5) translateY(8px);
+  transition: opacity 0.25s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+.speech-bubble.pop { opacity: 1; transform: scale(1) translateY(0); }
+
+/* ============ 信息区 ============ */
+.hud { margin-top: 6px; }
+
+.move-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+
+.move-count { font-size: 13px; color: var(--teal); letter-spacing: 2px; font-family: "Baloo 2", sans-serif; font-weight: 700; }
+.move-name { font-size: 26px; margin-top: 2px; }
+.move-desc { font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+
+.timer-ring { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
+.timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: rgba(45,49,66,0.08); stroke-width: 7; }
+.ring-fg {
+  fill: none; stroke: url(#ringGrad); stroke: var(--coral); stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 194.8;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.95s linear, stroke 0.3s;
+}
+.timer-num {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 20px;
+}
+
+.progress-wrap { margin-top: 14px; }
+.progress-bar {
+  height: 12px; border-radius: 999px;
+  background: rgba(45,49,66,0.07);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%; width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--teal), var(--yellow), var(--coral));
+  transition: width 0.6s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+.dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: rgba(45,49,66,0.12);
+  transition: all 0.3s;
+}
+.dot.active { background: var(--coral); transform: scale(1.35); box-shadow: 0 0 0 4px rgba(255,140,66,0.2); }
+.dot.done { background: var(--teal); }
+
+/* ============ 控制区 ============ */
+.controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
+
+.btn {
+  border: none; cursor: pointer; font-family: inherit;
+  border-radius: 999px;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+.btn:active { transform: scale(0.94); }
+
+.btn-primary {
+  padding: 13px 38px;
+  font-size: 17px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+  box-shadow: 0 8px 20px rgba(255, 140, 66, 0.4);
+  letter-spacing: 2px;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(255, 140, 66, 0.5); }
+
+.btn-ghost {
+  width: 46px; height: 46px;
+  font-size: 19px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(45,49,66,0.1);
+}
+.btn-ghost:hover { transform: translateY(-2px); background: #fff8f2; }
+
+/* ============ 覆盖层 ============ */
+.overlay {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 246, 238, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.35s, visibility 0.35s;
+  padding: 20px;
+}
+.overlay.show { opacity: 1; visibility: visible; }
+
+.panel {
+  background: #fff;
+  border-radius: 30px;
+  padding: 36px 40px 30px;
+  text-align: center;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 24px 70px rgba(255, 140, 66, 0.25);
+  transform: translateY(16px) scale(0.96);
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.overlay.show .panel { transform: translateY(0) scale(1); }
+
+.panel-emoji { font-size: 46px; animation: emojiBounce 1.6s ease-in-out infinite; }
+@keyframes emojiBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+.panel h2 { font-size: 30px; margin-top: 8px; letter-spacing: 3px; }
+.panel-sub { font-size: 14px; color: var(--ink-soft); margin-top: 10px; line-height: 1.8; }
+
+.tips { list-style: none; margin: 18px 0 22px; text-align: left; }
+.tips li {
+  font-size: 14px; padding: 8px 14px; margin-top: 8px;
+  background: #fff6ec; border-radius: 14px;
+}
+
+.btn-big {
+  padding: 15px 46px;
+  font-size: 19px;
+  color: #fff;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+  box-shadow: 0 10px 26px rgba(255, 140, 66, 0.45);
+  animation: btnGlow 2s ease-in-out infinite;
+}
+.btn-big:hover { transform: translateY(-2px) scale(1.03); }
+@keyframes btnGlow {
+  0%,100% { box-shadow: 0 10px 26px rgba(255,140,66,0.45); }
+  50% { box-shadow: 0 10px 36px rgba(255,140,66,0.7); }
+}
+
+.btn-text { background: none; color: var(--ink-soft); font-size: 14px; margin-top: 12px; padding: 6px 16px; }
+.btn-text:hover { color: var(--ink); }
+
+/* 倒计时 */
+.countdown-overlay { flex-direction: column; background: rgba(255, 246, 238, 0.55); }
+.cd-next { font-size: 22px; color: var(--ink); letter-spacing: 2px; margin-bottom: 10px; }
+.cd-num {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 110px; font-weight: 800;
+  background: linear-gradient(135deg, var(--coral), var(--yellow));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: cdPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+@keyframes cdPop {
+  0% { transform: scale(0.3); opacity: 0; }
+  30% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.9; }
+}
+
+/* 完成统计 */
+.stats { display: flex; justify-content: center; gap: 12px; margin: 20px 0 24px; }
+.stat {
+  flex: 1;
+  background: linear-gradient(160deg, #fff6ec, #ffeef0);
+  border-radius: 18px;
+  padding: 14px 6px;
+}
+.stat b { display: block; font-family: "Baloo 2", sans-serif; font-size: 22px; color: var(--coral-dark); }
+.stat span { font-size: 12px; color: var(--ink-soft); }
+
+/* 彩带 */
+#confettiCanvas { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+
+/* ============ 响应式 ============ */
+@media (max-width: 420px) {
+  .app { padding: 16px 16px 20px; border-radius: 26px; }
+  .stage { height: 260px; }
+  .char-svg { width: 190px; height: 225px; }
+  .move-name { font-size: 22px; }
+  .panel { padding: 28px 24px 24px; }
+}
